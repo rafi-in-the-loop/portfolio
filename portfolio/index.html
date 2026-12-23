@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rafi | Junior Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Rafi, a junior full-stack developer building and deploying websites, React, Node.js and PostgreSQL apps.">
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f6f8fb; --text: #1b2433; --muted: #5b6678;
+      --border: #dfe4ec; --accent: #1e3a8a; --accent-text: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1623; --surface: #161f30; --text: #e6eaf2; --muted: #9aa5b8;
+        --border: #253047; --accent: #8fb0ff; --accent-text: #0f1623;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Nav */
+    nav { border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 10; }
+    nav .container { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+    nav .logo { font-weight: 700; color: var(--text); }
+    nav ul { list-style: none; display: flex; gap: 1.25rem; }
+    nav ul a { color: var(--muted); font-size: .95rem; }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 5rem 0 3rem; }
+    .hero .tag { color: var(--accent); font-weight: 600; margin-bottom: .5rem; }
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; margin-bottom: 1rem; }
+    .hero p { color: var(--muted); max-width: 600px; font-size: 1.1rem; }
+    .buttons { margin-top: 1.75rem; display: flex; gap: .75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: .65rem 1.25rem; border-radius: 8px;
+      font-weight: 600; border: 1px solid var(--accent);
+    }
+    .btn.primary { background: var(--accent); color: var(--accent-text); }
+    .btn.secondary { color: var(--accent); }
+    .btn:hover { text-decoration: none; opacity: .9; }
+
+    /* Sections */
+    section { padding: 3rem 0; border-top: 1px solid var(--border); }
+    section h2 { font-size: 1.6rem; margin-bottom: 1.5rem; }
+
+    /* About */
+    .about p { color: var(--muted); margin-bottom: 1rem; max-width: 700px; }
+
+    /* Projects */
+    .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column;
+    }
+    .shot { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 1rem; background: var(--bg); }
+    .code { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: .9rem 1rem; margin-bottom: 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+    .code .m { color: #7dd3fc; } .code .c { color: #94a3b8; }
+    .challenge { font-size: .9rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: .75rem; margin-bottom: 1rem; }
+    .challenge strong { color: var(--text); }
+    .card h3 { margin-bottom: .5rem; }
+    .card p { color: var(--muted); margin-bottom: 1rem; flex-grow: 1; }
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; list-style: none; }
+    .chips li {
+      font-size: .8rem; padding: .15rem .6rem; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .links { display: flex; gap: 1rem; font-weight: 600; }
+
+    /* Skills */
+    .skills { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .skills h3 { font-size: 1rem; margin-bottom: .5rem; color: var(--accent); }
+    .skills ul { list-style: none; color: var(--muted); }
+
+    /* Contact + footer */
+    .contact p { color: var(--muted); margin-bottom: 1rem; }
+    footer { padding: 2rem 0; text-align: center; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); }
+
+    @media (max-width: 520px) { nav ul { gap: .8rem; } .hero { padding-top: 3rem; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a class="logo" href="#top">Rafi</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="container">
+        <p class="tag">Junior Full-Stack Developer</p>
+        <h1>Hi, I'm Rafi.<br>I build and deploy websites and web apps.</h1>
+        <p>CSE student and junior developer. I build websites, React frontends, Node.js APIs and PostgreSQL databases, and I ship them live.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn secondary" href="https://github.com/rafi-in-the-loop" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="about">
+      <div class="container">
+        <h2>About</h2>
+        <p>I'm a Computer Science student and a junior developer. I enjoy turning an idea into a working product, from the interface a user sees to the database behind it.</p>
+        <p>I use AI tools in my workflow, and I focus on understanding the code well enough to review it, catch mistakes and deploy it safely.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="grid">
+
+          <article class="card">
+            <img class="shot" src="images/user-app.png" alt="Screenshot of User App" loading="lazy" onerror="this.remove()">
+            <h3>User App</h3>
+            <p>A React app to add, edit and delete users. Handles loading, error and empty states, validates input and reuses one form for create and update.</p>
+            <p class="challenge"><strong>Challenge:</strong> deleting a user while editing it left the form stuck in edit mode. I fixed it by resetting the edit state on delete.</p>
+            <ul class="chips"><li>React</li><li>Vite</li><li>JavaScript</li><li>Vercel</li></ul>
+            <div class="links">
+              <a href="https://user-app-kappa-snowy.vercel.app" target="_blank" rel="noopener">Live</a>
+              <a href="https://github.com/rafi-in-the-loop/user-app" target="_blank" rel="noopener">Code</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>My API</h3>
+            <pre class="code" aria-label="Example API request and response"><span class="m">GET</span> /users <span class="c">&rarr; 200 OK</span>
+[
+  { "id": 1, "name": "Rafi", "city": "Barishal" },
+  { "id": 2, "name": "Riruru", "city": "Japan" }
+]
+
+<span class="m">POST</span> /users <span class="c">&rarr; 201 Created</span> <span class="c">(400 if name or city is missing)</span></pre>
+            <p>A REST API with full CRUD, input validation, correct HTTP status codes and CORS restricted to the frontend. Data persists in a managed PostgreSQL database.</p>
+            <p class="challenge"><strong>Challenge:</strong> on the free host the SQLite file was erased on every restart. I moved the data to a managed PostgreSQL database so it persists.</p>
+            <ul class="chips"><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Neon</li><li>Render</li></ul>
+            <div class="links">
+              <a href="https://my-api-y34t.onrender.com/users" target="_blank" rel="noopener">Live</a>
+              <a href="https://github.com/rafi-in-the-loop/my-api" target="_blank" rel="noopener">Code</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="shot" src="images/expense-tracker.png" alt="Screenshot of Expense Tracker" loading="lazy" onerror="this.remove()">
+            <h3>Expense Tracker</h3>
+            <p>A browser app to record and review expenses, with data saved in localStorage so it stays after a refresh.</p>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+            <div class="links">
+              <a href="https://rafi-in-the-loop.github.io/expense-tracker/" target="_blank" rel="noopener">Live</a>
+              <a href="https://github.com/rafi-in-the-loop/expense-tracker" target="_blank" rel="noopener">Code</a>
+            </div>
+          </article>
+
+        </div>
+        <p style="color:var(--muted); margin-top:1rem; font-size:.9rem;">The API is on a free tier, so the first request may take about a minute to wake up.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div><h3>Frontend</h3><ul><li>HTML, CSS</li><li>JavaScript</li><li>React, Vite</li></ul></div>
+          <div><h3>Backend</h3><ul><li>Node.js, Express</li><li>REST API design</li><li>SQL, PostgreSQL</li></ul></div>
+          <div><h3>Tools</h3><ul><li>Git, GitHub</li><li>Vercel, Render, Neon</li><li>Environment variables</li></ul></div>
+          <div><h3>Also know</h3><ul><li>C, C++, Java</li><li>Kotlin</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p>I'm open to junior developer roles and internships. You can find my code and work on GitHub.</p>
+        <div class="buttons">
+          <a class="btn primary" href="https://github.com/rafi-in-the-loop" target="_blank" rel="noopener">GitHub</a>
+          <!-- Add later: <a class="btn secondary" href="mailto:YOUR_EMAIL">Email me</a> -->
+          <!-- Add later: <a class="btn secondary" href="https://www.linkedin.com/in/YOUR_LINKEDIN/" target="_blank" rel="noopener">LinkedIn</a> -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; <span id="year"></span> Rafi</div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
